@@ -1,0 +1,32 @@
+name: CumiDarat
+options: { bundleIdPrefix: id.cumidarat, deploymentTarget: { iOS: "16.0" } }
+settings:
+  base: { SWIFT_VERSION: "5.0", MARKETING_VERSION: "1.0", CURRENT_PROJECT_VERSION: "1", CODE_SIGNING_ALLOWED: "NO" }
+targets:
+  CumiDarat:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Assets.xcassets
+      - { path: ../web, type: folder, buildPhase: resources }
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: id.cumidarat.app, TARGETED_DEVICE_FAMILY: "1,2", ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon }
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Cumi Darat
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: id
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown]
+        UIBackgroundModes: [bluetooth-central, location, audio]
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        LSApplicationQueriesSchemes: [comgooglemaps]
+        NSBluetoothAlwaysUsageDescription: Membaca data mesin dari scanner OBD di mobilmu.
+        NSLocationWhenInUseUsageDescription: Menampilkan posisi di peta dan merekam rute perjalanan.
+        NSAppleMusicUsageDescription: Menampilkan judul lagu dan tombol putar di kokpit.
+        NSPhotoLibraryUsageDescription: Memilih foto mobil untuk tampilan utama.
+        NSCameraUsageDescription: Memotret mobil untuk tampilan utama.

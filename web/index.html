@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cumi Darat</title>
+<meta name="claude:search" content="Cumi Darat, dasbor OBD untuk iPad dan Android bagi Innova diesel 2GD: delapan dial jarum, misfire per silinder, turbo timer, konsumsi solar, peta, musik, rekaman perjalanan, dan evaluasi gaya berkendara. Halaman ini berjalan dengan mobil simulasi. Tampilan kuning dengan Innova hitam yang velgnya berputar dan asap knalpot yang menebal saat boros.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<nav id="rail" aria-label="Menu utama"></nav>
+<main>
+  <section id="kokpit">
+    <div id="stage">
+      <canvas id="ink" role="img" aria-label="Innova hitam, velg berputar mengikuti kecepatan"></canvas>
+      <div id="d-speed"></div>
+      <div id="mid"><button id="pill" class="pill">Memuat…</button><div id="econ" data-s=""><strong></strong><span><b>–</b> km/L semenit terakhir</span></div><span id="clock"></span></div>
+      <div id="d-rpm"></div>
+      <p id="warn" role="alert" hidden></p>
+      <div id="tt" role="timer" hidden><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92"/><circle id="ttr" cx="100" cy="100" r="92"/></svg><b></b><div><h2></h2><p></p><button class="btn" id="ttx">Tutup timer</button></div></div>
+    </div>
+    <div id="tripbar"><div id="trip"></div><span id="ready" role="status" hidden></span><button id="ttb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 13.500V9M9.500 2.500h5M12 2.500V6"/></svg><span>Turbo timer</span></button></div>
+    <div id="right"><div id="map-mini" class="map"></div><div class="music"></div></div>
+    <div id="dials"></div>
+  </section>
+  <section id="mesin" hidden><header><h1>Mesin</h1><p>Semua parameter yang dikirim mobil. Ketuk kartu untuk penjelasan.</p></header><h2>Misfire silinder</h2><div id="cyl"></div><div class="body"></div></section>
+  <section id="peta" hidden>
+    <form id="go"><input id="dest" type="search" placeholder="Mau ke mana?" aria-label="Tujuan" enterkeyhint="search"><button class="btn">Cari rute</button><button class="btn q" type="button" id="nav">Navigasi suara</button></form>
+    <div id="map-full" class="map"></div>
+    <div class="strip"><div><b data-v="speed">–</b><small>km/jam</small></div><div><b data-v="boost">–</b><small>bar boost</small></div><div><b data-v="vgtPos">–</b><small>% turbo gate</small></div><div><b data-v="egrPos">–</b><small>% EGR</small></div><div><b data-v="coolant">–</b><small>°C mesin</small></div><div class="music"></div></div>
+  </section>
+  <section id="perjalanan" hidden><header><h1>Perjalanan</h1><p>Terekam otomatis dari mesin menyala sampai mati.</p></header><div class="body"></div></section>
+  <section id="evaluasi" hidden><header><h1>Evaluasi</h1><div class="seg"><button data-range="7">7 hari</button><button data-range="30">30 hari</button><button data-range="all">Semua</button></div></header><div class="body"></div></section>
+  <section id="kesehatan" hidden><header><h1>Kesehatan</h1></header><div class="body"></div></section>
+  <section id="setelan" hidden><header><h1>Setelan</h1></header><div class="body"></div></section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><h3 id="dt"></h3><div></div><button class="btn" data-close>Tutup</button></dialog>
+<script src="js/pid.js"></script>
+<script src="js/elm.js"></script>
+<script src="js/trip.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/params.js"></script>
+<script src="js/car.js"></script>
+<script src="js/dial.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/cyl.js"></script>
+<script src="js/bridge.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
