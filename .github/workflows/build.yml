@@ -1,0 +1,25 @@
+name: Buat aplikasi
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Susun proyek Xcode
+        run: brew install xcodegen && cd ios && xcodegen generate
+      - name: Build
+        run: >
+          xcodebuild -project ios/CumiDarat.xcodeproj -scheme CumiDarat -configuration Release
+          -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build
+          CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Bungkus IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/CumiDarat.app Payload/
+          test -f Payload/CumiDarat.app/web/index.html
+          zip -qr CumiDarat.ipa Payload
+      - uses: actions/upload-artifact@v6
+        with: { name: CumiDarat, path: CumiDarat.ipa, if-no-files-found: error }
